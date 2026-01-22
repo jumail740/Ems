@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+</head>
+<body>
+    <h1 class=" font-extrabold text-center">Employees</h1>
+    <form method="post">
+       {% csrf_token  %}
+       <select name="experience" id="">
+        <option selected disabled value="">--------select experience----------</option>
+          {% for i in experiences %}
+        <option value="{{i}}">{{i}}</option>
+        {% endfor %}
+       </select>
+       <input type="submit" value="search">
+        <a href="../"><input type="button" value="clear"></a>
+
+    </form>
+    <div class=" pt-10">
+     <table class=" pt-10">
+        <tr class=" pt-10">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>PhoneNumber</th>
+            <th class=" pl-5">Department</th>
+            <th>Salary</th>
+            <th>Experience</th>
+            <th>Actions</th>
+        </tr>
+        {%  for i in stds %}
+        <tr>
+            <td class=" p-5">{{i.pk}}</td>
+            <td class=" p-5">{{i.name}}</td>
+            <td class=" p-5">{{i.age}}</td>
+            <td class=" p-5">{{i.email}}</td>
+            <td class=" p-5">{{i.phone}}</td>
+            <td class=" p-8">{{i.department}}</td>
+            <td class=" p-5">{{i.salary}}</td>
+            <td class=" p-5">{{i.experience}}</td>
+            <td>
+                <a href="../updates/{{i.pk}}" class="pl-5 underline">Edit</a>
+                <a href="../delete/{{i.pk}}" class=" pl-5 underline" onclick=" return confirm('Are you sure do You Want to delete?')">Delete</a> 
+            </td>
+        </tr>
+        {% endfor %}
+        <tr></tr>
+     </table>
+     </div>
+     <div class=" pl-100">
+     <a href="../addemploy" class="  border-2"><button>Add Employ</button></a>
+
+     </div>
+</body>
+</html>

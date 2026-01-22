@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class=" flex flex-col pt-10 gap-20 justify-center items-center">
+    <h1 class=" font-extrabold">Employ Details</h1>
+     <a href="../"><button>Go Back</button></a>
+    <div class=" flex flex-col justify-center items-center border-2 w-96 h-100 gap-5 bg-[url(/img/mountains.jpg)]">
+    <form action="" method="post">
+        {% csrf_token %}
+      <input type="text" name="name" placeholder="Name" class=" rounded"><br><br>
+      <input type="number" name="age" placeholder="Age" class=" rounded"><br><br>
+      <input type="email" name="email" placeholder="Email" class=" rounded"><br><br>
+      <input type="tel" name="phone" placeholder="Phone Number" class=" rounded"><br><br>
+      <input type="text" name="department" placeholder="Department" class=" rounded"><br><br>
+      <input type="number" name="salary" placeholder="Salary" class=" rounded"><br><br>
+      <select name="experience" id="">
+        <option selected disabled value="">-------select your experience-------------</option>
+        <option value="fresher"> Fresher</option>
+        <option value="5 months">5 months</option>
+        <option value="8 months">8 months</option>
+        <option value="1 years">1 years</option>
+        <option value="1.5 years">1.5 years</option>
+        <option value="2 years">2 years</option>
+        <option value="2.5 years">2.5 years</option>
+        <option value="3 years">3 years</option>
+
+
+
+
+      </select>
+      <button class=" rounded pl-5" >Register</button>
+
+    </form>
+    </div>
+</body>
+</html>
